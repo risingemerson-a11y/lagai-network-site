@@ -9,16 +9,16 @@ const PEOPLE = 2000; // dark dots: the people working full-time on AI risk. The 
 // These are example colleges and majors until the first cohort is chosen.
 // "named" seats are the ones whose labels are drawn when labels are set to always show.
 const SEATS = [
-  { college: "Middlebury", major: "Philosophy", at: [29, 0.5], named: true },
+  { college: "Middlebury", major: "Film Studies", at: [29, 0.5], named: true },
   { college: "Williams", major: "Political Science", at: [77, 0.985], named: true },
-  { college: "Wooster", major: "English", at: [127, 0.86], named: true },
-  { college: "Swarthmore", major: "Economics", at: [103, 0.27], named: true },
-  { college: "Pomona", major: "Media Studies", at: [152, 0.6], named: true },
-  { college: "Your college", major: "Film Studies", at: [52, 0.84] },
-  { college: "Your college", major: "History", at: [17, 0.93] },
-  { college: "Your college", major: "Classics", at: [163, 0.95] },
-  { college: "Your college", major: "Sociology", at: [78, 0.56] },
-  { college: "Your college", major: "Religion", at: [126, 0.42] },
+  { college: "Grinnell", major: "History", at: [127, 0.86], named: true },
+  { college: "Pomona", major: "Philosophy", at: [103, 0.27], named: true },
+  { college: "Spelman", major: "English", at: [152, 0.6], named: true },
+  { college: "Carleton", major: "Linguistics", at: [52, 0.84] },
+  { college: "Davidson", major: "Classics", at: [17, 0.93] },
+  { college: "Wellesley", major: "Economics", at: [163, 0.95] },
+  { college: "Colorado College", major: "Sociology", at: [78, 0.56] },
+  { college: "Oberlin", major: "Anthropology", at: [126, 0.42] },
 ];
 
 {
