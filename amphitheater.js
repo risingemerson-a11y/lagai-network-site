@@ -2,7 +2,7 @@
 // seating blocks, one dark dot per person, plus the fellowship's seats in red.
 // The two things to edit are right here.
 
-const PEOPLE = 2000; // dark dots: the people working full-time on AI risk. The red seats are extra.
+const PEOPLE = 2000; // dark dots (the audience). The red seats are extra.
 
 // The red seats. "at" is where the seat sits: degrees round the half circle
 // (0 is far right, 180 far left) and distance from the stage (0 to 1).
@@ -115,7 +115,7 @@ const SEATS = [
     });
 
     const svg = el("svg", { viewBox: `0 0 ${W} 520`, role: "group", "aria-label":
-      `An amphitheater. Its ${PEOPLE.toLocaleString("en-US")} dark seats stand for the people working full-time on AI risk. The ${seats.length} red seats are for students in the Praxis Fellowship.` });
+      `An amphitheater of dark seats. The ${seats.length} red seats are for students in the Praxis Fellowship.` });
     const f = (v) => v.toFixed(1);
     const dotPath = (d) => `M${f(d.x - DOT)} ${f(d.y)}a${DOT} ${DOT} 0 1 0 ${DOT * 2} 0a${DOT} ${DOT} 0 1 0 ${-DOT * 2} 0`;
     const people = dots.filter((d) => !d.fellow);
