@@ -48,7 +48,8 @@ h2 { font-size: clamp(38px, 6vw, 66px); }
 h3 { font-size: clamp(28px, 3.6vw, 38px); }
 h4 { font-size: 26px; line-height: 1.1; }
 ul { margin: 0; padding-left: 1.2em; }
-.wrap { width: min(1080px, 100% - 44px); margin-inline: auto; }
+:root { --gutter: clamp(22px, 4vw, 80px); }
+.wrap { width: calc(100% - 2 * var(--gutter)); margin-inline: auto; }
 .mono, .label { font: 500 12.5px/1.4 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
 .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; max-width: 46em; }
 .muted { color: var(--muted); }
@@ -131,7 +132,7 @@ ul { margin: 0; padding-left: 1.2em; }
 .tip b { font-weight: 700; margin-right: .35em; }
 .tip[hidden] { display: none; }
 .theatre figcaption { font: 500 11px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-top: 9px; }
-.bigtitle { grid-area: title; font-size: calc(min(1080px, 100vw - 44px) * .1318); line-height: .98; letter-spacing: -.02em; color: var(--title); text-align: center; text-shadow: .034em .03em 0 var(--red); margin: 8px 0 0; white-space: nowrap; }
+.bigtitle { grid-area: title; font-size: calc(min(1800px, 100vw - 2 * var(--gutter) - 20px) * .1318); line-height: .98; letter-spacing: -.02em; color: var(--title); text-align: center; text-shadow: .034em .03em 0 var(--red); margin: 8px 0 0; white-space: nowrap; }
 .defn { grid-area: defn; font: 400 clamp(18px, 2.1vw, 23px)/1.5 var(--serif); text-align: center; margin: 26px auto 0; max-width: 36em; }
 .defn p { margin: 0 0 .35em; }
 .defn .head { margin-bottom: .8em; }
@@ -284,7 +285,7 @@ footer a { text-decoration: none; }
 footer .sp { margin-left: auto; text-transform: none; letter-spacing: .04em; }
 
 /* Network home page and the Praxis cover without the amphitheater */
-.bigtitle.net { font-size: calc(min(1080px, 100vw - 44px) * .138); }
+.bigtitle.net { font-size: calc(min(1800px, 100vw - 2 * var(--gutter) - 20px) * .138); }
 .cover.plain { padding-top: 34px; }
 .cover.plain .wrap { grid-template-areas: "title" "defn" "cta" "strip"; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
@@ -387,3 +388,20 @@ h2.long { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.06; max-width: 21e
 
 .others { font-size: 16.5px; line-height: 1.5; margin: 26px 0 0; max-width: 46em; }
 .page.slim { padding-top: 0; padding-bottom: 48px; }
+
+/* Full-width layout: on wide windows the content spans the screen; long text keeps a readable measure. */
+.steps span:not(.n) { max-width: 62em; }
+@media (min-width: 1200px) {
+  .netlead { grid-template-columns: 140px minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .netlead .logo { width: 140px; }
+  .netlead > div { display: contents; }
+  .netlead h2 { margin: 0; }
+  .rail.wide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; }
+  .rail.wide li { display: block; padding: 26px 0 0; border-top: 3px solid var(--ink); }
+  .rail.wide li::before { position: absolute; left: 0; top: -8px; margin: 0; }
+  .rail.wide li.now::before { top: -9px; margin: 0; }
+  .rail.wide li::after { display: none; }
+  .rail.wide h4 { margin: 4px 0 10px; }
+  #glance .grid2:not(.lists) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trio { gap: 0 56px; }
+}
