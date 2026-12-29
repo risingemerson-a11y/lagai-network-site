@@ -384,3 +384,6 @@ h2.long { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.06; max-width: 21e
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .seat .core { transition: none; } }
 @media print { .top, .looks, .draftbar { display: none; } }
+
+.others { font-size: 16.5px; line-height: 1.5; margin: 26px 0 0; max-width: 46em; }
+.page.slim { padding-top: 0; padding-bottom: 48px; }

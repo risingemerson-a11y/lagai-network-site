@@ -41,6 +41,7 @@ for (const d of document.querySelectorAll("details.drop")) {
 
 // "Share this page": the phone's share sheet where there is one, else copy the link.
 for (const b of document.querySelectorAll("[data-share]")) {
+  const label = b.textContent;
   b.addEventListener("click", async () => {
     const url = location.origin + location.pathname;
     const title = document.title;
@@ -54,6 +55,6 @@ for (const b of document.querySelectorAll("[data-share]")) {
     } catch (_) {
       b.textContent = url;
     }
-    setTimeout(() => { b.textContent = "Share this page"; }, 2500);
+    setTimeout(() => { b.textContent = label; }, 2500);
   });
 }
